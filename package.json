@@ -1,0 +1,104 @@
+{
+	"name": "seebawayhgpt-desktop",
+	"productName": "SeebawayhGPT",
+	"version": "1.0.0",
+	"description": "SeebawayhGPT for Mac and Windows",
+	"author": "SeebawayhGPT",
+	"homepage": "https://seebawayhgpt.io",
+	"private": true,
+	"main": "src/main.js",
+	"scripts": {
+		"start": "electron .",
+		"dist:mac": "electron-builder --mac --publish never",
+		"dist:win": "electron-builder --win --publish never"
+	},
+	"devDependencies": {
+		"electron": "^39.2.0",
+		"electron-builder": "^26.0.12"
+	},
+	"build": {
+		"appId": "io.seebawayhgpt.desktop",
+		"productName": "SeebawayhGPT",
+		"copyright": "© SeebawayhGPT",
+		"artifactName": "SeebawayhGPT-${os}-${arch}.${ext}",
+		"directories": {
+			"buildResources": "build",
+			"output": "dist"
+		},
+		"files": [
+			"src/**",
+			"assets/**",
+			"package.json"
+		],
+		"mac": {
+			"category": "public.app-category.education",
+			"icon": "build/icon-mac.png",
+			"target": [
+				{
+					"target": "dmg",
+					"arch": [
+						"arm64",
+						"x64"
+					]
+				}
+			],
+			"hardenedRuntime": true,
+			"entitlements": "build/entitlements.mac.plist",
+			"entitlementsInherit": "build/entitlements.mac.plist",
+			"extendInfo": {
+				"NSMicrophoneUsageDescription": "يستخدم سيبويه الميكروفون للمحادثة الصوتية والإملاء. Seebawayh uses the microphone for voice chat and dictation.",
+				"NSCameraUsageDescription": "يستخدم سيبويه الكاميرا عندما تلتقط صورة لنص. Seebawayh uses the camera when you take a photo of a text.",
+				"LSApplicationCategoryType": "public.app-category.education"
+			}
+		},
+		"dmg": {
+			"title": "SeebawayhGPT",
+			"contents": [
+				{
+					"x": 140,
+					"y": 190,
+					"type": "file"
+				},
+				{
+					"x": 400,
+					"y": 190,
+					"type": "link",
+					"path": "/Applications"
+				}
+			],
+			"window": {
+				"width": 540,
+				"height": 380
+			}
+		},
+		"win": {
+			"icon": "build/icon.ico",
+			"target": [
+				{
+					"target": "nsis",
+					"arch": [
+						"x64",
+						"arm64"
+					]
+				}
+			]
+		},
+		"nsis": {
+			"oneClick": false,
+			"perMachine": false,
+			"allowToChangeInstallationDirectory": true,
+			"createDesktopShortcut": true,
+			"createStartMenuShortcut": true,
+			"shortcutName": "SeebawayhGPT",
+			"installerLanguages": [
+				"ar_SA",
+				"en_US"
+			],
+			"language": "1025"
+		}
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/mohabedalgani/seebawayhgpt-desktop"
+	}
+}

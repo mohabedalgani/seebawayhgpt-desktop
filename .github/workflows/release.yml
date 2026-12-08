@@ -64,6 +64,9 @@ jobs:
           CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
         run: npx electron-builder --win --publish never
+      # No release unless the x64 installer installs, runs and uninstalls cleanly.
+      - run: ./scripts/smoke-windows.ps1 -Arch x64
+        shell: pwsh
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: "dist/SeebawayhGPT-win-*.exe", if-no-files-found: error }
 

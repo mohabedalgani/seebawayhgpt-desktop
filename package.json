@@ -1,7 +1,7 @@
 {
 	"name": "seebawayhgpt-desktop",
 	"productName": "SeebawayhGPT",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "SeebawayhGPT for Mac and Windows",
 	"author": "SeebawayhGPT",
 	"homepage": "https://seebawayhgpt.io",
@@ -10,7 +10,8 @@
 	"scripts": {
 		"start": "electron .",
 		"dist:mac": "electron-builder --mac --publish never",
-		"dist:win": "electron-builder --win --publish never"
+		"dist:win": "electron-builder --win --publish never",
+		"test:win": "powershell -ExecutionPolicy Bypass -File scripts/smoke-windows.ps1"
 	},
 	"devDependencies": {
 		"electron": "^39.2.0",
@@ -95,6 +96,12 @@
 				"en_US"
 			],
 			"language": "1025"
+		},
+		"electronFuses": {
+			"runAsNode": false,
+			"enableNodeOptionsEnvironmentVariable": false,
+			"enableNodeCliInspectArguments": false,
+			"onlyLoadAppFromAsar": true
 		}
 	},
 	"repository": {

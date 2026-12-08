@@ -1,0 +1,29 @@
+name: Test Windows app
+
+# Builds the Windows installer and runs scripts/smoke-windows.ps1 on a real
+# Windows machine, Intel/AMD (x64) and ARM, for every pull request.
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: windows-latest }
+          - { arch: arm64, runner: windows-11-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx electron-builder --win nsis:${{ matrix.arch }} --publish never
+      - run: ./scripts/smoke-windows.ps1 -Arch ${{ matrix.arch }}
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "smoke-${{ matrix.arch }}", path: "smoke-*.png", if-no-files-found: ignore }

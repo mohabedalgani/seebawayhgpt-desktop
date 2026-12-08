@@ -244,6 +244,9 @@ if (!app.requestSingleInstanceLock()) {
 	app.quit();
 } else {
 	app.setName("SeebawayhGPT");
+	// Windows: same id as the installer's shortcuts (build.appId), so
+	// notifications show "SeebawayhGPT" and the taskbar groups the window.
+	if (process.platform === "win32") app.setAppUserModelId("io.seebawayhgpt.desktop");
 	app.userAgentFallback = userAgent();
 
 	app.on("second-instance", () => {
